@@ -6,4 +6,3 @@ customer_entity = Entity(
   value_type=ValueType.STRING,
   description='Mã định danh duy nhất của khách hàng'
 )
-

@@ -74,10 +74,10 @@ class TelcoDataTranformer:
     # Chọn các cột cần dùng
     selected_columns = [
       'customerID','event_timestamp','created_timestamp',
-      # Domain Demographic Features
+      # Customer Profile (ít thay đổi)
       'gender', 'SeniorCitizen', 'Partner', 'Dependents', 'total_services',
-      # Domain Service Features, Financial Features
-      'tenure','MonthlyCharges','TotalCharges', 'customer_tenure_ratio',
+      # Customer Bill (thay đổi thường xuyên)
+      'tenure','MonthlyCharges','TotalCharges', 'customer_tenure_ratio','monthly_charges_avg',
       # Target Feature
       'Churn', 
     ]
