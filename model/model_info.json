@@ -1,0 +1,17 @@
+{
+  "feature_service": "churn_feature_service_v1",
+  "feature_names": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "total_services",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "customer_tenure_ratio",
+    "monthly_charges_avg"
+  ],
+  "model_type": "random_forest",
+  "train_acc": 0.7374024130589071
+}

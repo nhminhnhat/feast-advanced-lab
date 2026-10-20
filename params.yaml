@@ -1,0 +1,19 @@
+base: 
+  random_state: 42
+
+feast:
+  feature_service: "churn_feature_service_v1"
+
+data:
+  train_ratio: 0.8
+  test_ratio: 0.2
+
+train:
+  model_type: "random_forest"
+  hyperparams:
+    n_estimators: 200
+    max_depth: 12
+    min_samples_leaf: 4
+    class_weight: "balanced"
+
+  
