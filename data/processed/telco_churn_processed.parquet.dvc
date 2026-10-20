@@ -1,0 +1,5 @@
+outs:
+- md5: eb8ceb8d6efaf816f780764edbdb16b9
+  size: 203352
+  hash: md5
+  path: telco_churn_processed.parquet

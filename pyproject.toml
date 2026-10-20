@@ -1,0 +1,28 @@
+[project]
+name = "feast-advanced-lab"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "nhmnhataq", email = "nhmnhat.work@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.151.0",
+    "feast>=0.67.0",
+    "pandas>=2.3.3",
+    "plotly>=7.1.0",
+    "pyarrow>=26.0.0",
+    "redis>=8.1.0",
+    "scikit-learn>=1.9.1",
+    "streamlit>=1.66.0",
+    "uvicorn>=0.54.0",
+    "xgboost>=3.4.1",
+]
+
+[project.scripts]
+feast-advanced-lab = "feast_advanced_lab:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"

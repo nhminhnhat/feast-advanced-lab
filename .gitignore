@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+# Feast runtime database (không commit vào Git)
+feature_repo/data/
+*.db
+# Dữ liệu nặng do DVC quản lý (không commit vào Git)
+data/processed/*.parquet
+data/raw/
+# Model artifacts
+model/*.pkl
+# Environment
+.env
