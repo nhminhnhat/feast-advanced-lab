@@ -1,0 +1,69 @@
+schema: '2.0'
+stages:
+  download:
+    cmd: uv run python scripts/download_data.py
+    deps:
+    - path: scripts/download_data.py
+      hash: md5
+      md5: 74b68c0760b6bdb06ba04dce4c69303b
+      size: 635
+    outs:
+    - path: data/raw/Telco-Customer-Churn.csv
+      hash: md5
+      md5: 3b0bfab28a8101b4e4fdd08025a5c235
+      size: 970457
+  transform:
+    cmd: uv run python scripts/transform_data.py
+    deps:
+    - path: data/raw/Telco-Customer-Churn.csv
+      hash: md5
+      md5: 3b0bfab28a8101b4e4fdd08025a5c235
+      size: 970457
+    - path: scripts/transform_data.py
+      hash: md5
+      md5: 2909c812f9b6824b180c562b6c62475a
+      size: 3502
+    outs:
+    - path: data/processed/telco_churn_processed.parquet
+      hash: md5
+      md5: d1ec502f23464c76dfab04dc5e77e1b3
+      size: 236532
+  train:
+    cmd: uv run python scripts/train_model.py
+    deps:
+    - path: data/processed/telco_churn_processed.parquet
+      hash: md5
+      md5: d1ec502f23464c76dfab04dc5e77e1b3
+      size: 236532
+    - path: feature_repo/entities.py
+      hash: md5
+      md5: c30378c078cea563e9bd05e2f523eb90
+      size: 206
+    - path: feature_repo/features.py
+      hash: md5
+      md5: bce68fa7f233f211ec6e83f0c71aab65
+      size: 2194
+    - path: scripts/train_model.py
+      hash: md5
+      md5: 965b7435148dc3de93924684ca341102
+      size: 4636
+    params:
+      params.yaml:
+        base.random_state: 42
+        data.train_ratio: 0.8
+        feast.feature_service: churn_feature_service_v1
+        train.hyperparams:
+          n_estimators: 200
+          max_depth: 12
+          min_samples_leaf: 4
+          class_weight: balanced
+        train.model_type: random_forest
+    outs:
+    - path: model/churn_model.pkl
+      hash: md5
+      md5: b23e823b92191c5c750aaebec81d4730
+      size: 12153419
+    - path: model/model_info.json
+      hash: md5
+      md5: 61b110817597584af411edda82e3e794
+      size: 346

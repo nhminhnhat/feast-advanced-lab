@@ -1,0 +1,35 @@
+stages: 
+  download: 
+    cmd: uv run python scripts/download_data.py 
+    deps:
+      - scripts/download_data.py
+    outs: 
+      - data/raw/Telco-Customer-Churn.csv
+  transform:
+    cmd: uv run python scripts/transform_data.py 
+    deps:
+      - scripts/transform_data.py
+      - data/raw/Telco-Customer-Churn.csv
+    outs:
+      - data/processed/telco_churn_processed.parquet
+
+  train:
+    cmd: uv run python scripts/train_model.py 
+    deps:
+      - scripts/train_model.py
+      - data/processed/telco_churn_processed.parquet
+      - feature_repo/features.py
+      - feature_repo/entities.py
+    params:
+      - base.random_state
+      - feast.feature_service
+      - data.train_ratio
+      - train.model_type
+      - train.hyperparams  
+    outs:
+      - model/churn_model.pkl:
+          cache: true
+    metrics:
+      - model/model_info.json:
+          cache: false
+      

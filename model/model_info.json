@@ -13,5 +13,5 @@
     "monthly_charges_avg"
   ],
   "model_type": "random_forest",
-  "train_acc": 0.7374024130589071
+  "train_acc": 0.7452093683463449
 }
