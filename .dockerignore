@@ -1,0 +1,35 @@
+# Dockerignore khác gitignore ở chỗ git không giữ lại data còn docker phải giữ lại onlinestore và model
+# chỉ cần loại bỏ .venv/ .git/ .dvc/ data/raw/
+
+# 1. venv
+.venv/
+venv/
+ENV/
+env/
+
+# 2. versioning - git dvc (đối với prj này)
+.git/
+.gitignore
+.dvc/
+.dvcignore
+
+# 3. python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# 4. Data & log
+data/raw/
+*.log
+
+# 5. ide, os & setting vscode
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# 6. Secrets
+.env
+*.env

@@ -57,7 +57,7 @@ store = FeatureStore(repo_path=str(FEAST_REPO_PATH))
 #3. Định nghĩa Giao tiếp input/output
 from pydantic import BaseModel, Field
 class PredictionRequest(BaseModel):
-  customer_id: str= Field(..., examples='1234')
+  customer_id: str= Field(..., examples=['1234']) # bỏ trong list vì examples cho phép xử lý trên nhiều id
 
 class PredictionResponse(BaseModel):
   customer_id: str
