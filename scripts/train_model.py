@@ -135,9 +135,19 @@ def train_and_evaluate(params_path: str = "params.yaml"):
   metadata ={
     "feature_service": service_name,
     "feature_names": feature_names,
+
     "model_type": model_type,
     "train_acc" : float(acc),
     
+    # Thêm thông tin tổng quát của data để xử lý impute hoặc eng feat hoặc validate input
+    "feature_stats":{
+      "max_tenure": int(df["tenure"].max()),
+      "min_monthly_charges": float(df["MonthlyCharges"].min()),
+      "max_monthly_charges": float(df["MonthlyCharges"].max()),
+      "max_total_services" : int(df["total_services"].max()),
+      "mean_churn_rate" : round(float(df["Churn"].mean()),4)
+    }
+
   }  
   with open(model_dir/"model_info.json", 'w', encoding="utf-8") as f:
     json.dump(metadata, f, indent=2)

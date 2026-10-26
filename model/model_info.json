@@ -13,5 +13,12 @@
     "monthly_charges_avg"
   ],
   "model_type": "random_forest",
-  "train_acc": 0.7452093683463449
+  "train_acc": 0.7452093683463449,
+  "feature_stats": {
+    "max_tenure": 72,
+    "min_monthly_charges": 18.25,
+    "max_monthly_charges": 118.75,
+    "max_total_services": 8,
+    "mean_churn_rate": 0.2654
+  }
 }
