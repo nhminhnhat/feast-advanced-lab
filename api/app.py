@@ -160,11 +160,6 @@ async def get_customer_features(customer_id: str):
 
 
 
-
-
-
-
-
 # Thử nghiệm khách hàng mới
 class CustomCustomerRequest(BaseModel):
   gender: int = Field(0, description="Giới tính (1: Nam, 0: Nữ)")
@@ -238,9 +233,11 @@ async def predict_custom_customer(request: CustomCustomerRequest):
 
 
 
+
+
+
+
 if __name__ == "__main__":
-  import sys
-  sys.path.insert(0, str(Path(__file__).resolve().parent.parent)) # thêm folder cha vào path để tìm libary feast
   import uvicorn
   uvicorn.run("api.app:app", # folder api lấy app  kết nối với (:)  biến chứa ứng dụng fastapi ở đầu file,
   # Nếu truyền thẳng app không thể dùng reload true để tự khởi động lại dựa trên folder, nó sẽ reload dựa trên file hiện tại
